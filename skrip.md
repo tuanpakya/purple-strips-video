@@ -38,3 +38,12 @@ Formula: masalah kecil dibesar jadi bencana → orang sekeliling melampau tapi m
 | 04 | T + A | Pejabat: perisai siap sedia, dia senyum biasa cerah tanpa pancaran, semua tepuk tangan, tunjuk bawah | "Selamat!" / "Ada COD! Klik beg kuning bawah ni!" |
 
 Job LiveLah: 01 aij_ChMXLWXGp7nYmT_T · 02 aij_Vfb89PHZ5HhGbQMw · 03 aij_UumOGUz65G_dx48O · 04 aij_tRHhheJvwYmpLh3K
+
+## v4 — "Senyum Dia Bahaya!" versi GEMPAK (`python tools/cantum4.py`)
+Maklum balas v3: tak gempak (bunyi/suntingan lemah, lawak kurang melampau, tempo lambat).
+- K1 baharu: laser kuning dari gigi pecahkan tingkap, kertas meletup, rakan terpelanting, siren merah, sorok bawah meja pakai goggle (aij_uwuRY_bDYq33AjLM).
+- Freeze-frame "PEKERJA #3: TUMBANG"; gegar skrin masa laser; kilat putih + punch-in tiap cut.
+- SECURITY masuk slow-mo (klip v3/02, 1.15x) + bar merah "BREAKING NEWS • AMARAN: JANGAN PANDANG SENYUMAN DIA" (klip berita K2 ditolak LiveLah `unsafe_prompt` 2 kali).
+- Kad "Masalah BESAR... penyelesaian KECIK." + bunyi cengkerik; babak strip tenang 1.3x.
+- K3 baharu: perisai turun, ketua tabik hormat, confetti, CTA kotak (aij_fwT1PUtzt_M1C-7k).
+- SFX (`sfx/`): boom, impact, whoosh, ding, huh, slip, error, riser, dundun, cricket, punch, yay, wow.
