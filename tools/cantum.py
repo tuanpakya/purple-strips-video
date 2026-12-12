@@ -5,7 +5,7 @@ import subprocess, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(ROOT)
 V = sys.argv[1] if len(sys.argv) > 1 else "1"
 OUT = os.path.join(os.path.dirname(ROOT), f"PurpleStrips-v{V}.mp4")
-SRC = "klip" if V == "1" else "klip2"
+SRC = {"1": "klip", "2": "klip2", "3": "klip3"}[V]
 WM = (855,1695,95,90)  # tanda air ✦ LiveLah
 
 # (klip, mula, tamat, kotak delogo x,y,w,h, tetingkap cakap (a,b) relatif klip, dialog dipecah)
@@ -30,12 +30,21 @@ KLIP2 = [
  ("04", 0.0, 10.0, WM, (0.5, 8.8),
   ["MURAH gila,", "ada COD lagi!", "Cepat, klik", "BEG KUNING", "bawah ni sekarang!"]),
 ]
-KLIP = KLIP1 if V == "1" else KLIP2
-HOOK = (r"GIGI KUNING?\N{\c&H00D6FF&}CUBA STRIP UNGU NI" if V == "1"
-        else r"GIGI KUNING?\N{\c&H00D6FF&}TENGOK NI!")
+# v3: iklan TV melampau gaya Thai; "KAD" = kad punchline hitam (tempoh, baris teks)
+KLIP3 = [
+ ("01", 0.0, 10.0, WM, (4.8, 7.8), ["Aduh, MATA AKU!"]),
+ ("02", 0.0, 15.0, WM, (6.0, 14.0), ["Puan, tolong...", "jangan SENYUM.", "Aku cuma", "nak senyum ja..."]),
+ ("KAD", 2.6, ["Masalah besar...", "penyelesaian KECIK."]),
+ ("03", 0.0, 10.0, WM, (1.0, 8.5), ["Strip UNGU V34.", "Tampal,", "tunggu 30 MINIT."]),
+ ("04", 0.0, 15.0, WM, (7.5, 14.0), ["SELAMAT!", "Ada COD!", "Klik BEG KUNING", "bawah ni!"]),
+]
+KLIP = {"1": KLIP1, "2": KLIP2, "3": KLIP3}[V]
+HOOK = {"1": r"GIGI KUNING?\N{\c&H00D6FF&}CUBA STRIP UNGU NI",
+        "2": r"GIGI KUNING?\N{\c&H00D6FF&}TENGOK NI!",
+        "3": r"SENYUM DIA\N{\c&H00D6FF&}BAHAYA!"}[V]
 # v2: punch-in zoom 1.08x -> 1x dalam 0.4 s + kilat putih pada awal setiap klip
 GEMPAK = ("scale=w='1080*(1+0.08*max(0,1-t/0.4))':h=-2:eval=frame,crop=1080:1920,"
-          "fade=t=in:st=0:d=0.18:color=white,") if V == "2" else ""
+          "fade=t=in:st=0:d=0.18:color=white,") if V in ("2", "3") else ""
 
 def run(c): subprocess.run(c, check=True)
 SEG = f"{SRC}/seg"; os.makedirs(SEG, exist_ok=True)
@@ -45,7 +54,26 @@ def ts(t):
     return f"{h}:{m:02d}:{s:05.2f}"
 
 ev, t0, segs = [], 0.0, []
-for n, a, b, (x, y, w, h), (sa, sb), lines in KLIP:
+def kad(i, dur, lines):
+    """Kad punchline hitam gaya iklan Thai (teks putih, kata kunci kuning), senyap."""
+    from PIL import Image, ImageDraw, ImageFont
+    im = Image.new("RGB", (1080, 1920), "black"); d = ImageDraw.Draw(im)
+    f = ImageFont.truetype("C:/Windows/Fonts/Montserrat-Bold.ttf", 76)
+    y = 860 - 60 * (len(lines) - 1)
+    for l in lines:
+        col = (255, 214, 0) if l.isupper() or "KECIK" in l else (255, 255, 255)
+        w = d.textlength(l, font=f); d.text(((1080 - w) / 2, y), l, font=f, fill=col); y += 120
+    png = f"{SEG}/kad{i}.png"; im.save(png); out = f"{SEG}/kad{i}.mp4"
+    run(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-t", str(dur), "-i", png,
+         "-f", "lavfi", "-t", str(dur), "-i", "anullsrc=r=48000:cl=stereo",
+         "-vf", f"fade=t=in:st=0:d=0.3,fade=t=out:st={dur-0.3}:d=0.3,fps=30,format=yuv420p",
+         "-c:v", "libx264", "-crf", "18", "-c:a", "aac", "-b:a", "192k", "-shortest", out])
+    return out
+
+for i, k in enumerate(KLIP):
+    if k[0] == "KAD":
+        segs.append(kad(i, k[1], k[2])); t0 += k[1]; continue
+    n, a, b, (x, y, w, h), (sa, sb), lines = k
     seg = f"{SEG}/{n}.mp4"; segs.append(seg)
     run(["ffmpeg", "-v", "error", "-y", "-ss", str(a), "-to", str(b), "-i", f"{SRC}/{n}.mp4",
          "-vf", f"delogo=x={x}:y={y}:w={w}:h={h},scale=1080:1920,{GEMPAK}fps=30,format=yuv420p",
@@ -56,7 +84,7 @@ for n, a, b, (x, y, w, h), (sa, sb), lines in KLIP:
     for l in lines:
         d = (sb - sa) * len(l) / tot
         txt = l
-        for k in ["SEGAN","UNGU V34","30 MINIT","CERAH!","MURAH","COD","BEG KUNING"]:
+        for k in ["SEGAN","UNGU V34","30 MINIT","CERAH!","MURAH","COD","BEG KUNING","MATA AKU!","SENYUM.","SELAMAT!"]:
             txt = txt.replace(k, r"{\c&H00D6FF&}" + k + r"{\c&HFFFFFF&}")
         ev.append(f"Dialogue: 0,{ts(cur)},{ts(cur+d)},Sub,,0,0,0,,{txt}")
         cur += d

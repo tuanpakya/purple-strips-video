@@ -24,3 +24,17 @@ Setiap klip = satu lokasi, banyak sudut kamera (over-shoulder, makro, top-down, 
 | 04 | A | low-angle hero kotak → makro produk berpusing → close-up tunjuk bawah | "Murah gila, ada COD lagi! Cepat, klik beg kuning bawah ni sekarang!" |
 
 Job LiveLah: 01 aij_7GRgfj6-Z-MxegjL · 02 aij_kIW3H8ewm724vaND · 03 aij_Q4mttXwECD85FkV9 · 04 aij_zUAGdc8M0mzAl_Cs
+
+## v3 — "Iklan TV melampau" gaya iklan lawak Thailand (`python tools/cantum.py 3`)
+Inspirasi: kompilasi "Top 5 iklan Thailand" (anti-tsunami, kipas istana, Rexona ketiak keramat) + iklan Snack Jack (bom di padang → budak tenang makan snek → kad "kalau susah, ada jalan senang").
+Formula: masalah kecil dibesar jadi bencana → orang sekeliling melampau tapi muka serius → twist penyelesaian simple (produk, babak tenang) → kad punchline hitam → produk + CTA.
+
+| # | P.E.S.TA | Babak | Dialog |
+|---|---|---|---|
+| 01 | P | Pejabat: dia senyum, pancaran kuning macam spotlight, rakan silau, sorang jatuh kerusi slow-mo | "Aduh, mata aku!" |
+| 02 | E | Pasukan keselamatan berperisai + cermin mata hitam masuk slow-mo, hulur cermin mata hitam | "Puan, tolong... jangan senyum." / "Aku cuma nak senyum ja..." |
+| KAD | – | Kad hitam 2.6 s | "Masalah besar... penyelesaian KECIK." |
+| 03 | S | Bilik tenang: top-down kotak, makro kupas, tampal, jam laju | "Strip ungu V34. Tampal, tunggu tiga puluh minit." |
+| 04 | T + A | Pejabat: perisai siap sedia, dia senyum biasa cerah tanpa pancaran, semua tepuk tangan, tunjuk bawah | "Selamat!" / "Ada COD! Klik beg kuning bawah ni!" |
+
+Job LiveLah: 01 aij_ChMXLWXGp7nYmT_T · 02 aij_Vfb89PHZ5HhGbQMw · 03 aij_UumOGUz65G_dx48O · 04 aij_tRHhheJvwYmpLh3K
