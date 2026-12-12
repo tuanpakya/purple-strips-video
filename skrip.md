@@ -47,3 +47,14 @@ Maklum balas v3: tak gempak (bunyi/suntingan lemah, lawak kurang melampau, tempo
 - Kad "Masalah BESAR... penyelesaian KECIK." + bunyi cengkerik; babak strip tenang 1.3x.
 - K3 baharu: perisai turun, ketua tabik hormat, confetti, CTA kotak (aij_fwT1PUtzt_M1C-7k).
 - SFX (`sfx/`): boom, impact, whoosh, ding, huh, slip, error, riser, dundun, cricket, punch, yay, wow.
+
+## v5 — "Senyum Dia Bahaya!" versi REALISTIK (`python tools/lut.py && python tools/cantum5.py`)
+Maklum balas v4: nampak terlalu AI. Mahu suasana realistik, LUT, lighting semula jadi, gerak lebih gempak, banyak angle.
+- Background: rujukan Google Images (tidak dipush) dijana semula guna Codex jadi plate foto telefon baharu: `bg/pejabat.jpg`, `bg/lobi.jpg`, `bg/pantry.jpg`, `bg/koridor.jpg`. Watak konsisten: `bg/watak.jpg`.
+- Klip LiveLah jenis `photo` (rujukan plate + watak + kotak), gaya kamera telefon handheld, 5–6 angle sekali klip:
+  - K1 pejabat: silau senyum, rakan tutup mata, merangkak bawah meja, topeng kimpalan, payung, kertas terbang (aij_5oThGwbRh-AKgbPO)
+  - K2 koridor + lobi: pengawal berperisai, lampu suluh, orang sorok belakang pasu, dialog (aij_of1TjUldLNxMn20g)
+  - K3 tandas: keluarkan kotak, tampal strip, jam 30 minit, senyum (aij_EgYMz6Dtze9W7xKX)
+  - K4 pejabat: buka cermin mata hitam, tepuk + confetti kertas, pengawal tabik, kotak + CTA (aij_CRpe9LTmnTEC17gw)
+- Grade: LUT `tools/filem-hangat.cube` (S-curve, hitam pudar, highlight oren, bayang teal, sat −8%) + chromashift, soften, vignette, grain, goyang handheld halus.
+- Suntingan sama v4: freeze "PEKERJA #3: TUMBANG", gegar, bar BREAKING NEWS, kad punchline, SFX, CTA beg kuning. 46.8 s.
